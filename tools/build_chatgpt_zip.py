@@ -2,9 +2,10 @@
 
 Usage: python tools/build_chatgpt_zip.py [out.zip]
 
-Reads plugin/: the OpenAI manifests (plugin.json, mcp.json), assets/ and skills/.
-The Claude files (.claude-plugin/, .mcp.json, README.md) are left out: OpenAI
-does not read them, and the Claude directory reads this repo directly.
+Takes the OpenAI manifests and icons from openai/ (plugin.json, mcp.json,
+assets/) and the shared skills from plugin/skills/. The OpenAI files live
+outside plugin/ because Claude's directory refuses another tool's MCP config
+with OAuth settings inside the folder it scans.
 """
 
 import json
@@ -13,23 +14,24 @@ import sys
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PLUGIN = ROOT / "plugin"
+OPENAI = ROOT / "openai"
+SKILLS = ROOT / "plugin" / "skills"
 
 
 def main() -> None:
-    manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
-    json.loads((PLUGIN / "mcp.json").read_text(encoding="utf-8"))
+    manifest = json.loads((OPENAI / "plugin.json").read_text(encoding="utf-8"))
+    json.loads((OPENAI / "mcp.json").read_text(encoding="utf-8"))
     version = manifest["version"]
     out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / f"rocalyn-edge-chatgpt-{version}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    files = [PLUGIN / "plugin.json", PLUGIN / "mcp.json"]
-    files += sorted((PLUGIN / "assets").glob("*.png"))
-    files += sorted((PLUGIN / "skills").rglob("SKILL.md"))
+    entries = [(OPENAI / "plugin.json", "plugin.json"), (OPENAI / "mcp.json", "mcp.json")]
+    entries += [(f, f.relative_to(OPENAI).as_posix()) for f in sorted((OPENAI / "assets").glob("*.png"))]
+    entries += [(f, "skills/" + f.relative_to(SKILLS).as_posix()) for f in sorted(SKILLS.rglob("SKILL.md"))]
 
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in files:
-            z.write(f, f.relative_to(PLUGIN).as_posix())
+        for src, name in entries:
+            z.write(src, name)
 
     with zipfile.ZipFile(out) as z:
         for i in z.infolist():

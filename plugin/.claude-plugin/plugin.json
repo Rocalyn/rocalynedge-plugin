@@ -11,5 +11,6 @@
   "homepage": "https://rocalynedge.com/ai-tools",
   "privacyPolicyUrl": "https://rocalynedge.com/privacy",
   "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
   "keywords": ["real estate", "calls", "leads", "listings", "showings", "real estate agent"]
 }
