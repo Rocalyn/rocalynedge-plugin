@@ -1,0 +1,14 @@
+{
+  "name": "rocalyn-edge",
+  "displayName": "Rocalyn Edge",
+  "version": "1.1.0",
+  "description": "Catch up on everyone your Edge AI Assistant talked with, by phone, web or tour: who they were, what they wanted, and who to call back first. Then carry each lead forward. For real estate agents on Rocalyn Edge.",
+  "author": {
+    "name": "Rocalyn LLC",
+    "email": "support@rocalynedge.com",
+    "url": "https://rocalynedge.com"
+  },
+  "homepage": "https://rocalynedge.com/ai-tools",
+  "privacyPolicyUrl": "https://rocalynedge.com/privacy",
+  "keywords": ["real estate", "calls", "leads", "listings", "showings", "real estate agent"]
+}

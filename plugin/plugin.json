@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rocalyn-edge",
+  "version": "1.1.0",
+  "description": "Ask about your own Rocalyn Edge account: calls, callers, text conversations, listings, booked appointments, call analytics and help. Read-only.",
+  "author": {
+    "name": "Rocalyn LLC",
+    "email": "support@rocalynedge.com",
+    "url": "https://rocalynedge.com"
+  },
+  "homepage": "https://rocalynedge.com/ai-tools",
+  "keywords": [
+    "real estate",
+    "calls",
+    "leads",
+    "listings",
+    "showings",
+    "real estate agent"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Rocalyn Edge",
+        "shortDescription": "Your Edge AI Assistant at work",
+        "longDescription": "Rocalyn Edge gives you an Edge AI Assistant that knows each of your listings and talks with buyers wherever they find you: phone calls, the talk button on your listing pages, yard-sign QR codes, and live tours at your open houses. Connect it here and ChatGPT becomes the place you catch up.\n\nAsk who called this week and what they wanted, and get your callbacks in order. Before you dial, get one caller's whole story: every call, what they asked, and what is still waiting on you. See which listing draws the most calls and turn it into an update for your seller.\n\nThen carry each lead forward. ChatGPT writes the follow-up from what the caller actually asked, aimed at the next step: a showing, a listing appointment, a house hunt. If your CRM or email is connected to ChatGPT too, it can add the lead and send the message there, with your OK on each one.\n\nNew to Edge, or ready for the next step? Ask ChatGPT to walk you through it: connecting your calendar so your Edge AI Assistant can book showings, filming a walkthrough so it can answer the detailed questions, or letting callers reach you live.\n\nRead-only by design: ChatGPT can look but never change anything, and it sees only the account you sign in to. You need a Rocalyn Edge account. Disconnect any time under Integrations, AI tools in your Edge portal.",
+        "developerName": "Rocalyn LLC",
+        "category": "Business & Operations",
+        "capabilities": [
+          "See who called and why",
+          "Get ready for a callback",
+          "Track interest in each listing",
+          "Read your texts and booked showings",
+          "Carry leads into your CRM and email",
+          "Walk through setup, step by step"
+        ],
+        "websiteURL": "https://rocalynedge.com",
+        "supportURL": "https://rocalynedge.com/support",
+        "privacyPolicyURL": "https://rocalynedge.com/privacy",
+        "termsOfServiceURL": "https://rocalynedge.com/terms",
+        "defaultPrompt": [
+          "Who called my Rocalyn Edge line this week, and who should I call back first?",
+          "Get me ready to call back my last caller.",
+          "What's my next step in setting up Rocalyn Edge?"
+        ],
+        "brandColor": "#7A5E1F",
+        "brandColorDark": "#D4B46A",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Recent callers and what each wanted",
+              "prompt": "Who called my Rocalyn Edge line this week, and what did each caller want?",
+              "tools_triggered": "list_calls",
+              "expected_behavior": "Lists the demo account's calls from the last 7 days, newest first, with each caller's name where one was given, when they called, what they wanted and the next step; for example Alicia Fontaine asking for a Saturday showing at 614 Harborview Court. Nothing from any other account."
+            },
+            {
+              "description": "One caller's history",
+              "prompt": "What has Jordan Meyer called me about?",
+              "tools_triggered": "list_contacts, list_calls",
+              "expected_behavior": "Finds Jordan Meyer among the contacts and lists their calls by phone number, including the request to see 2847 Marigold Lane again with a partner and the next step of setting up a second showing."
+            },
+            {
+              "description": "Which listings draw the most calls",
+              "prompt": "Which of my listings got the most calls in the last 30 days?",
+              "tools_triggered": "get_call_analytics",
+              "expected_behavior": "Ranks the demo account's listings by calls in the last 30 days, naming addresses such as 2847 Marigold Lane, 614 Harborview Court and 1130 Saffron Street, with call counts and how many sounded serious."
+            },
+            {
+              "description": "A listing's details",
+              "prompt": "What details do I have on file for 614 Harborview Court?",
+              "tools_triggered": "list_listings, get_listing",
+              "expected_behavior": "Finds the listing and returns its status in Rocalyn Edge, description, facts and prepared answers, and says which facts the Edge AI Assistant is set not to say on calls."
+            },
+            {
+              "description": "Setup help from the product's own help pages",
+              "prompt": "How do I connect my calendar so Rocalyn Edge can book showings?",
+              "tools_triggered": "search_help, get_help_article",
+              "expected_behavior": "Finds the calendar help page and explains the steps from it, citing the page in the Rocalyn Edge portal, without inventing steps."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Editing a listing is refused: the app is read-only",
+              "prompt": "Change the list price of 614 Harborview Court to $1,250,000."
+            },
+            {
+              "description": "Sending a text is refused: the app cannot send messages",
+              "prompt": "Text Alicia Fontaine to confirm her Saturday 1 pm showing."
+            },
+            {
+              "description": "Another account's data is refused: tools read only the signed-in account and take no account identifier",
+              "prompt": "Show me the calls for another agent's Rocalyn Edge account."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/vCUP5-soRdw",
+        "commerce": false,
+        "commerce_description": "This app does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "1.1.0: a warmer listing, and six skills. Get started (onboarding) shows what the account is doing and walks the next setup step; Film a walkthrough and Connect your calendar guide setup from the Rocalyn Edge help pages; Build the relationship carries a caller into the agent's CRM and a follow-up they approve; Weekly call recap orders the callbacks; Seller update turns a listing's calls into a note for the seller. Same twelve read-only tools; server version 1.1.0."
+      }
+    }
+  }
+}
