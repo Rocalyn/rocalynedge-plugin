@@ -10,6 +10,10 @@
   },
   "homepage": "https://rocalynedge.com/ai-tools",
   "privacyPolicyUrl": "https://rocalynedge.com/privacy",
+  "termsOfServiceUrl": "https://rocalynedge.com/terms",
+  "supportUrl": "https://rocalynedge.com/support",
+  "documentationUrl": "https://rocalynedge.com/ai-tools",
+  "repository": "https://github.com/Rocalyn/rocalynedge-plugin",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "keywords": ["real estate", "calls", "leads", "listings", "showings", "real estate agent"]
